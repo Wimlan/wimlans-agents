@@ -13,6 +13,9 @@ description: Write and update end-user documentation in docs/usage covering inst
 
 ## Target structure
 
+Keep user-facing documentation in the repository, versioned with the behavior it
+describes. Follow the existing layout; for new usage documentation, use:
+
 ```
 docs/usage/
   README.md            # who this is for, and a quick start
@@ -28,13 +31,17 @@ Create only the files the project needs.
 ## Workflow
 
 1. **Discover the user surface.** Read the README, CLI help output, public API or route
-   definitions, config schema, and example files. Ignore internal modules.
+   definitions, config schema, and example files. Read internal implementations only
+   when needed to verify user-visible behavior.
 2. **Verify by running.** Run install steps and examples where the environment allows.
+   Use an isolated test environment for installation or state-changing examples.
+   Do not change a shared machine or external service without explicit approval.
    Record the exact command and output you observed. If you cannot run something, mark it
    `TODO(verify)`.
 3. **Write for the task.** Organize around what the user wants to do, not around the code layout.
 4. **Cross-check.** Confirm every flag, key, default, and endpoint against the code or schema.
-5. **Update the index.** Keep `docs/usage/README.md` linking to every page.
+5. **Update the index.** Keep the usage index (by default `docs/usage/README.md`)
+   linking to every page and update the repository README link when needed.
 6. **Report.** List changed files, unverified steps, and any behavior that seems unintended.
 
 ## Writing rules

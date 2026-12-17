@@ -7,12 +7,18 @@ description: Accessibility review of UI code against WCAG 2.2 AA covering semant
 
 Review against WCAG 2.2 Level AA unless the project specifies otherwise. Check the markup and styles you can see. Note that some issues, such as actual contrast ratios and screen reader behavior, need runtime testing to confirm.
 
+Report findings without editing files. When used by a review agent, follow its
+output format and impact-based severity scheme. Otherwise, include the file and
+line, problem, impact, and concrete fix, and state what you could not verify.
+Distinguish WCAG failures from best-practice recommendations and AAA enhancements.
+
 ## Checklist
 
 **Semantic structure**
 
 - Are native elements used where possible (`button`, `a`, `nav`, `main`, `label`, `ul`) instead of `div` or `span` with click handlers?
-- Is there one `h1` per page, with headings in logical order and not chosen for visual size?
+- Do headings describe the content and reflect its logical structure, rather than
+  being chosen for visual size? A single main `h1` is a recommendation, not a WCAG requirement.
 - Are landmarks used so screen reader users can skip to main content and navigate sections?
 - Are tables marked up with `th`, `scope`, and captions where needed?
 
@@ -21,8 +27,11 @@ Review against WCAG 2.2 Level AA unless the project specifies otherwise. Check t
 - Can every interactive element be reached and operated by keyboard alone?
 - Is the focus order logical and matches the visual order?
 - Is focus visible, and not removed with `outline: none` without a replacement?
+- Is the focused component not entirely obscured by author-created content (2.4.11)?
 - Are focus traps intentional and escapable (for example, in modals), with focus returned on close?
 - Are there keyboard shortcuts that could conflict with assistive tech?
+- Can dragging actions also be performed with a single pointer without dragging,
+  unless dragging is essential or an unmodified user-agent feature (2.5.7)?
 
 **Names, labels, and text alternatives**
 
@@ -56,8 +65,12 @@ Review against WCAG 2.2 Level AA unless the project specifies otherwise. Check t
 - Does text meet contrast minimums: 4.5:1 for normal text, 3:1 for large text and UI components?
 - Is information conveyed by color alone?
 - Does text resize to 200% and reflow at 320px width without horizontal scrolling?
-- Do animations respect `prefers-reduced-motion`?
-- Are touch targets at least 24×24 CSS pixels (WCAG 2.2 target size)?
+- Do animations respect `prefers-reduced-motion`? Treat this as a recommendation;
+  check applicable flashing and pause/stop/hide requirements separately.
+- Do pointer targets meet the 24×24 CSS pixel minimum or a permitted exception
+  (spacing, equivalent control, inline, user-agent control, or essential presentation)?
+  Apply [SC 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
+  to all pointer inputs, not just touch.
 
 **Media**
 
@@ -66,8 +79,12 @@ Review against WCAG 2.2 Level AA unless the project specifies otherwise. Check t
 
 ## Severity guidance
 
-- **Blocker**: content or functions unusable for some users, such as keyboard traps, missing form labels, or missing alt text on informative images.
-- **Major**: WCAG AA failures with workarounds, such as weak contrast or missing live-region announcements.
+- **Blocker**: accessibility barriers that make essential content or functions
+  unusable, such as an inescapable keyboard trap.
+- **Major**: other WCAG A/AA failures with workable alternatives. Assess missing
+  labels, text alternatives, contrast, and announcements by their actual impact.
 - **Minor**: enhancements beyond AA, or clarity improvements in ARIA usage.
 
-Cite the relevant WCAG success criterion (for example, 1.4.3 Contrast (Minimum) or 2.4.7 Focus Visible) for each finding.
+Cite the relevant WCAG success criterion (for example, 1.4.3 Contrast (Minimum)
+or 2.4.7 Focus Visible) for each conformance failure. Label other recommendations
+as best practices or enhancements rather than WCAG A/AA failures.

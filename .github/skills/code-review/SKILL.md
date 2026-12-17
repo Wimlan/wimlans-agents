@@ -5,6 +5,10 @@ description: General code review for correctness, readability, maintainability, 
 
 # Code Review
 
+Report findings without editing files. When used by a review agent, follow its
+output format and impact-based severity scheme. Otherwise, include the file and
+line, problem, impact, and concrete fix, and state what you could not verify.
+
 ## Checklist
 
 **Correctness**

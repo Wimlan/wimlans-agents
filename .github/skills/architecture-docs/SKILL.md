@@ -13,7 +13,9 @@ description: Document and update software architecture in docs/architecture. Cov
 
 ## Target structure
 
-Create only what the project needs. Expected layout:
+Keep architecture documentation in the repository, versioned with the code.
+Follow the existing documentation layout and create only what the project needs.
+For new architecture documentation, use:
 
 ```
 docs/architecture/
@@ -35,7 +37,8 @@ docs/architecture/
 2. **Map.** List components with one-line responsibilities. Note which component owns each
    piece of state and which components call which.
 3. **Compare.** Check the map against existing docs. Note each mismatch.
-4. **Write.** Update the affected files only. Keep each component entry to a few lines:
+4. **Write.** For a review-only request, report mismatches without editing files.
+   Otherwise, update the affected files only. Keep each component entry to a few lines:
    purpose, key paths, inbound and outbound dependencies.
 5. **Diagram.** Add or update a Mermaid diagram in `overview.md` and, when useful, in `data-flow.md`.
 6. **Record decisions.** When a change reflects a deliberate choice (framework, storage,

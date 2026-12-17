@@ -11,6 +11,11 @@ description: >
 Use this skill when the user asks to review or update project notes, especially
 at the end of a work session.
 
+These external notes hold planning, findings, and project knowledge. Keep
+maintained architecture and usage documentation in the repository and link to it
+from notes rather than maintaining duplicate copies. Do not move existing external
+documentation without explicit approval.
+
 ## Project boundary
 
 - The notes root is `C:\Users\wilma\Documents\Projektplanering\Projects`.
