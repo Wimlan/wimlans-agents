@@ -36,8 +36,8 @@ Classify them by the existing folders:
 
 - `tasks`: urgent or important work that needs doing.
 - `findings`: smaller observations or follow-ups that do not warrant a task.
-- `plans`: the plan and progress for work currently in progress; use one plan
-  file per task.
+- `plans`: the approved active plan in `plan.md` and completed-plan summaries
+  in `archive-plans.md`, following the lifecycle below.
 - `learnings`: project knowledge the user wants to remember.
 - `structure`: project-specific architecture and other structural facts.
 - `docs`: documentation information.
@@ -56,6 +56,34 @@ review was requested.
 - After approval, change only the approved content in the matching project
   folder. Preserve unrelated content and report what changed.
 - Never edit another project's files, even if a note refers to that project.
+
+## Plan lifecycle
+
+- Present a proposed plan in chat first. When the user explicitly approves it,
+  write the approved content to `plans/plan.md` inside the matching external
+  project folder. This approval authorizes the save; no separate request is needed.
+- Keep one active plan, including its title, approval date, scope, implementation
+  steps, validation criteria, and any established progress.
+- If `plan.md` already contains a different active plan, stop and ask before
+  replacing it. Preserve unrelated content and do not migrate other plan files
+  without approval.
+- Archive only after the work is finished and the user explicitly approves its
+  completion. Initial plan approval does not authorize archiving or imply success.
+- Move a concise summary to `plans/archive-plans.md`: title, original approval date,
+  completion approval date, outcome, actual validation results, and remaining
+  limitations. Never invent successful checks.
+- Store each summary as one `##` entry, oldest first and newest last, with no nested
+  `##` headings. Keep at most 10 plan entries. After adding a summary, remove whole
+  oldest entries from the beginning until no more than 10 remain; preserve unrelated
+  archive content. Completion approval authorizes this retention cleanup.
+- Check for an existing summary of the same plan before appending so retries do
+  not duplicate it. If existing entries cannot be counted or ordered reliably,
+  ask before restructuring or removing them.
+- Write and verify the archive summary and entry count before clearing the
+  corresponding active-plan content from `plan.md`. Leave the active plan intact
+  and report an error if archiving fails. Never clear an unrelated active plan.
+- Create these files only at the approved lifecycle step. Report the saved files
+  and any oldest summaries removed.
 
 ## Task and finding file limits
 
